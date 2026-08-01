@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="commandeer/commandeer.vcxproj" Id="4f25fc55-15be-4c50-ada6-43a6cd7b7f18" />
+</Solution>
