@@ -1,16 +1,16 @@
 # Commandeer
 
-Commandeer prevents Quake Live prediction problems that occur when you use high FPS with high ping.
+Commandeer fixes Quake Live prediction problems caused by high FPS and high ping.
 
-Quake Live normally stores 64 user commands. At high FPS and high ping, the client can have more than 64 commands in transit. The game then overwrites commands that prediction still requires.
+Quake Live normally stores 64 user commands. At high FPS and high ping, the client can generate more than 64 commands before the server acknowledges the oldest one. New commands then overwrite commands that prediction still needs.
 
-This problem can cause these effects:
+This can cause three problems:
 
-- Movement freezes.
-- Prediction jitters.
-- A false `Connection Interrupted` warning appears.
+- Movement can freeze.
+- Prediction can jitter.
+- The game can show a false `Connection Interrupted` warning.
 
-Commandeer replaces the 64-command buffer with a 512-command buffer. The client can then keep enough commands for prediction.
+Commandeer replaces the 64-command buffer with a 512-command buffer, giving prediction enough command history under these conditions.
 
 ## Download
 
@@ -27,29 +27,28 @@ Do not inject Commandeer during a match. Commandeer installs its cgame patches w
 
 ## FPS setup
 
-To let Quake Live run above its normal FPS limit, use:
+To raise Quake Live's FPS limit, use:
 
 ```text
 com_maxfps 250x
 ```
 
-This command permits values up to 1000 FPS. Use an external frame limiter if you want a specific FPS value.
+This allows values up to 1000 FPS. Use an external frame limiter if you want a specific limit below 1000.
 
 ## What it changes
 
-- Command writers store commands in a new 512-command buffer.
-- Command consumers read commands from the new buffer.
-- Prediction uses the larger command history.
-- The game clears the new buffer when it resets command history.
-- The disconnect-warning check uses the larger command history.
+- Redirects command writers and readers to a new 512-command buffer.
+- Lets prediction use the larger command history.
+- Clears the replacement buffer when Quake Live resets its command history.
+- Adjusts the command-history check used by the disconnect warning.
 
-Commandeer does not change the network protocol. It does not increase the number of commands in each packet. It only keeps more command history on the client.
+Commandeer does not change the network protocol or send more commands in each packet. It only stores more command history locally for client-side prediction.
 
 ## Compatibility
 
-Commandeer supports the 32-bit Steam version of Quake Live that was used during development.
+Commandeer supports the 32-bit Steam build of Quake Live used during development.
 
-The patch uses offsets from that version of the game. A future game update can change these offsets. A different executable can also use different offsets.
+The patch uses fixed offsets. A game update or a different executable may require new offsets.
 
 Inject Commandeer only from the main menu. Injection during a match is not supported.
 
@@ -61,7 +60,16 @@ Open `commandeer.slnx` in Visual Studio and build:
 Release | Win32
 ```
 
-Visual Studio puts the built DLL in the Release folder.
+Visual Studio puts the built DLL in the `Release` folder.
+
+## Source layout
+
+- The `bootstrap.*` files contain the startup code.
+- The `module.*` and `modules.*` files provide access to loaded game modules.
+- The `globals.*` files contain the replacement command buffer and resolved game pointers.
+- The `sdk/` directory contains the Quake Live data layouts.
+- The `hooks/quakelive_steam/` directory contains hooks for `quakelive_steam.exe`.
+- The `hooks/cgamex86/` directory contains hooks for `cgamex86.dll`.
 
 ## Dependencies
 
@@ -69,17 +77,17 @@ Visual Studio puts the built DLL in the Release folder.
 - [Zydis](https://github.com/zyantific/zydis) — MIT License
 - [Quake III Arena source](https://github.com/id-Software/Quake-III-Arena) — GNU GPL v2 or later
 
-These dependencies use their own licenses.
+Each dependency remains under its original license.
 
 ## Disclaimer
 
-Commandeer is an unofficial client-side patch. You are responsible for its use. Follow the rules of each server and community that you use.
+Commandeer is an unofficial client-side patch. Use it at your own risk. Follow the rules of any server or community you play in.
 
 ## Credits
 
 Created by [scytheware](https://github.com/scytheware).
 
-Please give credit to scytheware if you use or modify Commandeer.
+If you use or modify Commandeer, please credit scytheware.
 
 ## License
 
