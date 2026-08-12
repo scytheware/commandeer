@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -27,10 +27,10 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
@@ -76,10 +76,13 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <DisableSpecificWarnings>6387;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <AdditionalIncludeDirectories>$(ProjectDir)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Manifest>
@@ -94,8 +97,9 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard>stdcpp23</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DisableSpecificWarnings>6387;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <AdditionalIncludeDirectories>$(ProjectDir)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -141,12 +145,41 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="bootstrap.cpp" />
     <ClCompile Include="DllMain.cpp" />
+    <ClCompile Include="globals.cpp" />
+    <ClCompile Include="hooks.cpp" />
+    <ClCompile Include="hooks\cgamex86\cg_draw_disconnect.cpp" />
+    <ClCompile Include="hooks\cgamex86\cg_predict_player_state.cpp" />
+    <ClCompile Include="hooks\quakelive_steam\cl_create_new_commands.cpp" />
+    <ClCompile Include="hooks\quakelive_steam\cl_get_server_command.cpp" />
+    <ClCompile Include="hooks\quakelive_steam\cl_get_user_cmd.cpp" />
+    <ClCompile Include="hooks\quakelive_steam\cl_write_packet.cpp" />
+    <ClCompile Include="hooks\quakelive_steam\sys_load_dll.cpp" />
+    <ClCompile Include="hooks\quakelive_steam\sys_unload_dll.cpp" />
+    <ClCompile Include="module.cpp" />
+    <ClCompile Include="modules.cpp" />
     <ClCompile Include="safetyhook.cpp" />
     <ClCompile Include="Zydis.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="bootstrap.h" />
+    <ClInclude Include="globals.h" />
+    <ClInclude Include="hooks.h" />
+    <ClInclude Include="hooks\cgamex86\cg_draw_disconnect.h" />
+    <ClInclude Include="hooks\cgamex86\cg_predict_player_state.h" />
+    <ClInclude Include="hooks\quakelive_steam\cl_create_new_commands.h" />
+    <ClInclude Include="hooks\quakelive_steam\cl_get_server_command.h" />
+    <ClInclude Include="hooks\quakelive_steam\cl_get_user_cmd.h" />
+    <ClInclude Include="hooks\quakelive_steam\cl_write_packet.h" />
+    <ClInclude Include="hooks\quakelive_steam\sys_load_dll.h" />
+    <ClInclude Include="hooks\quakelive_steam\sys_unload_dll.h" />
+    <ClInclude Include="module.h" />
+    <ClInclude Include="modules.h" />
     <ClInclude Include="safetyhook.hpp" />
+    <ClInclude Include="sdk\client.h" />
+    <ClInclude Include="sdk\common.h" />
+    <ClInclude Include="sdk\q_shared.h" />
     <ClInclude Include="Zydis.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
